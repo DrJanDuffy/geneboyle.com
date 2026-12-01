@@ -44,7 +44,9 @@ const staticEntries: Entry[] = [
 
 /** Build the full public sitemap for Google Search Console. */
 export function buildSitemapEntries(
-  lastModified: Date = new Date()
+  // Only pass a real content date; with none, lastmod is omitted rather than
+  // stamped with the build time on every deploy.
+  lastModified?: Date
 ): MetadataRoute.Sitemap {
   const paths = new Set<string>(staticEntries.map((e) => e.path));
 
@@ -67,7 +69,7 @@ export function buildSitemapEntries(
       const is55 = path.startsWith("/55-plus-communities/");
       return {
         url: absoluteUrl(path),
-        lastModified,
+        ...(lastModified ? { lastModified } : {}),
         changeFrequency:
           meta?.changeFrequency ??
           (isNeighborhood || is55 ? "weekly" : "monthly"),
