@@ -77,7 +77,7 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               "script-src https://widgetbe.com https://*.widgetbe.com 'self' 'unsafe-inline' 'unsafe-eval' https://em.realscout.com https://www.realscout.com https://assets.calendly.com https://www.googletagmanager.com https://www.google-analytics.com",
-              "script-src-elem 'self' 'unsafe-inline' https://em.realscout.com https://www.realscout.com https://assets.calendly.com https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
+              "script-src-elem https://widgetbe.com https://*.widgetbe.com 'self' 'unsafe-inline' https://em.realscout.com https://www.realscout.com https://assets.calendly.com https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
               "style-src 'self' 'unsafe-inline' https://em.realscout.com https://www.realscout.com https://assets.calendly.com",
               "img-src https://widgetbe.com https://*.widgetbe.com 'self' data: blob: https: http:",
               "font-src 'self' data: https://assets.calendly.com",
