@@ -13,42 +13,8 @@ export interface Review {
   date?: string;
 }
 
-export const defaultReviews: Review[] = [
-  {
-    id: 1,
-    name: "Tom Sanders",
-    location: "Las Vegas, NV",
-    rating: 5,
-    text: "Dr. Duffy made our home buying experience seamless. Her knowledge of the Las Vegas market is unmatched, and she guided us through every step with professionalism and care.",
-    image: "/images/reviews/review-1.jpg",
-    date: "2025-11-15",
-  },
-  {
-    id: 2,
-    name: "Vitor Palmer",
-    location: "Henderson, NV",
-    rating: 5,
-    text: "We couldn't be happier with our new home! The entire process was smooth, and Dr. Duffy's attention to detail and negotiation skills saved us thousands. Highly recommend!",
-    image: "/images/reviews/review-2.jpg",
-    date: "2025-10-22",
-  },
-  {
-    id: 3,
-    name: "Emily Rodriguez",
-    location: "Summerlin, NV",
-    rating: 5,
-    text: "As first-time homebuyers, we were nervous about the process. Dr. Duffy patiently explained everything and helped us find the perfect home in our budget. Thank you!",
-    image: "/images/reviews/review-3.jpg",
-    date: "2025-09-08",
-  },
-];
-
-export const aggregateRating = {
-  ratingValue: 5.0,
-  reviewCount: 50,
-  bestRating: 5,
-  worstRating: 1,
-};
+// No reviews are listed until verified client reviews are added.
+export const defaultReviews: Review[] = [];
 
 interface ReviewsSectionProps {
   reviews?: Review[];
@@ -65,6 +31,8 @@ export default function ReviewsSection({
   googleReviewsUrl = "https://search.google.com/local/writereview?placeid=ChIJ7XLw8ta5yIARjTZPjgHJWVQ",
   className = "",
 }: ReviewsSectionProps) {
+  if (reviews.length === 0) return null;
+
   return (
     <section
       className={`py-16 md:py-24 bg-paper-2 ${className}`}
@@ -85,26 +53,6 @@ export default function ReviewsSection({
           </div>
           <div className="lg:col-span-7">
             <p className="text-lg leading-relaxed mb-4">{subtitle}</p>
-            <div className="flex items-center gap-2 font-sans text-sm">
-              <div className="flex" aria-hidden="true">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-4 w-4 ${
-                      i < Math.floor(aggregateRating.ratingValue)
-                        ? "text-accent fill-accent"
-                        : "text-ink-muted"
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="font-medium text-ink">
-                {aggregateRating.ratingValue.toFixed(1)}
-              </span>
-              <span className="text-ink-muted">
-                ({aggregateRating.reviewCount} Realtor.com reviews)
-              </span>
-            </div>
           </div>
         </div>
 
